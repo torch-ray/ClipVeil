@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in ClipVeil doesn't work the way it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+        **Never paste real secrets, tokens or personal data here.** Replace them with made-up values that have the same shape.
+        Security problems go through private reporting instead: see [SECURITY.md](https://github.com/torch-ray/ClipVeil/blob/main/SECURITY.md).
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Prompt Veil (clipboard masking)
+        - Shot Veil (screenshot redaction)
+        - Env Vault / clipveil CLI
+        - Link Guard (links and QR codes)
+        - The app in general
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Copy text like `AKIA…` (made-up value)
+        2. Press the Veil hotkey
+        3. …
+  - type: input
+    id: clipveil-version
+    attributes:
+      label: ClipVeil version
+      description: Settings → About, or `clipveil --version`
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      placeholder: e.g. macOS 26.6
+    validations:
+      required: true

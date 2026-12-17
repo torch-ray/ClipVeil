@@ -1,0 +1,41 @@
+name: Detection miss
+description: ClipVeil missed something it should catch, or flagged something it shouldn't
+labels: [detection]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste real secrets, tokens or personal data here.** Describe the format, or use a made-up value with the same shape.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Missed (false negative)
+        - Flagged by mistake (false positive)
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Prompt Veil (clipboard text)
+        - Shot Veil (screenshots)
+        - Env Vault (file scan)
+        - Link Guard (links and QR codes)
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A made-up value with the same shape, or a description of the format (prefix, length, character set).
+      placeholder: "e.g. tokens from ExampleCloud look like `exc_` followed by 32 base62 characters"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Where it showed up, how common it is, a link to the vendor's docs for the format.
