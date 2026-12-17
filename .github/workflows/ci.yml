@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A newer push to the same branch cancels the run that's still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Each job runs one `make` target, the same command developers run locally.
+  make:
+    name: ${{ matrix.target }}
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [lint, test, build]
+    steps:
+      # Pinned to a commit, like every third-party action here; Dependabot keeps it current.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Select the newest stable Xcode
+        run: .github/scripts/select-xcode.sh
+      - run: make ${{ matrix.target }}
