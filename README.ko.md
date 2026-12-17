@@ -103,25 +103,45 @@ brew install --cask torch-ray/tap/clipveil
 
 ## 소스에서 빌드
 
-Xcode 27 이상이 필요합니다. Xcode 프로젝트는 마일스톤 M0에서 추가됩니다.
+Xcode 27 이상이 필요합니다.
 
 ```bash
 git clone https://github.com/torch-ray/ClipVeil.git
 cd ClipVeil
+cp Config/Signing.local.xcconfig.example Config/Signing.local.xcconfig
+```
+
+`Config/Signing.local.xcconfig`(git에서 제외됨)에 내 Apple 개발자 팀 ID를 넣은 뒤, 프로젝트를 열고 `ClipVeil` 스킴을 실행하면 됩니다.
+
+```bash
 open ClipVeil.xcodeproj
 ```
 
-### 예정된 구조
+Xcode에서 ⌘U를 누르면 앱과 패키지 테스트가 모두 실행됩니다. 패키지 테스트만 따로 돌릴 수도 있습니다.
+
+```bash
+swift test --package-path Packages/ClipVeilCore
+swift test --package-path Packages/ClipVeilVault
+```
+
+### 구조
 
 ```text
 ClipVeil/
-├── App/                      # SwiftUI 메뉴바 앱: MenuBarExtra, 설정, 온보딩
+├── App/                      # SwiftUI 메뉴바 앱
+│   ├── Models/               # 값 타입 모델 (예: VeilModule)
+│   ├── State/                # 관찰 가능한 앱 상태 (예: ModuleSettings)
+│   ├── Components/           # 재사용하는 작은 뷰
+│   ├── Features/             # 화면: 메뉴바, 설정
+│   └── Support/              # 빌드 정보와 상수
+├── AppTests/                 # Swift Testing 앱 단위 테스트
+├── CLI/                      # `clipveil` 명령, ClipVeil.app/Contents/Helpers에 포함
+├── Config/                   # 빌드 설정(.xcconfig)과 내 로컬 서명 설정
 ├── Packages/
 │   ├── ClipVeilCore/         # 탐지기, 가명 세션, URL 분석 (순수 Swift, 테스트 용이)
 │   └── ClipVeilVault/        # CryptoKit + Secure Enclave 금고
-├── CLI/                      # `clipveil` 명령
 ├── Extensions/
-│   └── SafariLinkGuard/      # Safari 웹 확장
+│   └── SafariLinkGuard/      # Safari 웹 확장 (M5)
 └── docs/
     └── ROADMAP.md
 ```

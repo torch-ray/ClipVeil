@@ -21,6 +21,7 @@ xcuserdata/
 *.moved-aside
 *.hmap
 *.xcresult
+*.profraw
 timeline.xctimeline
 playground.xcworkspace
 

@@ -1,0 +1,13 @@
+// ClipVeilTests: unit tests for the app target, hosted inside ClipVeil.app.
+
+PRODUCT_NAME = ClipVeilTests
+PRODUCT_BUNDLE_IDENTIFIER = $(CLIPVEIL_BUNDLE_ID_PREFIX).ClipVeilTests
+GENERATE_INFOPLIST_FILE = YES
+
+TEST_HOST = $(BUILT_PRODUCTS_DIR)/ClipVeil.app/Contents/MacOS/ClipVeil
+BUNDLE_LOADER = $(TEST_HOST)
+
+// Match the app target, so tests call its main-actor code directly.
+SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor
+
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks @loader_path/../Frameworks
