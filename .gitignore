@@ -1,0 +1,66 @@
+# ─── macOS ───────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon[\r]
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.DocumentRevisions-V100
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# ─── Xcode ───────────────────────────────────────────────
+build/
+DerivedData/
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.xcresult
+timeline.xctimeline
+playground.xcworkspace
+
+# ─── Swift Package Manager ───────────────────────────────
+# Package.resolved is committed on purpose (reproducible app builds).
+.build/
+.swiftpm/
+
+# ─── Release artifacts ───────────────────────────────────
+/dist/
+*.xcarchive
+*.dmg
+*.pkg
+*.dSYM
+*.dSYM.zip
+*.ipa
+
+# ─── Code signing & notarization (never commit) ──────────
+*.p12
+*.cer
+*.p8
+AuthKey_*.p8
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+# Per-developer signing settings (DEVELOPMENT_TEAM etc.)
+*.local.xcconfig
+
+# ─── Secrets (yes, even in a secrets app) ────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.netrc
+secrets/
+
+# ─── Editors & tools ─────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*~
+.claude/settings.local.json
