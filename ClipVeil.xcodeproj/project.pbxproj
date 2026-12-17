@@ -1,0 +1,469 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B1000000000000000000000B /* ClipVeilCore in Frameworks */ = {isa = PBXBuildFile; productRef = B1000000000000000000000E /* ClipVeilCore */; };
+		B1000000000000000000000C /* ClipVeilVault in Frameworks */ = {isa = PBXBuildFile; productRef = B1000000000000000000000F /* ClipVeilVault */; };
+		B1000000000000000000000D /* clipveil in Embed CLI */ = {isa = PBXBuildFile; fileRef = A10000000000000000000008 /* clipveil */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		C10000000000000000000007 /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000009 /* ArgumentParser */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B10000000000000000000007 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C10000000000000000000001;
+			remoteInfo = ClipVeilCLI;
+		};
+		E10000000000000000000006 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B10000000000000000000001;
+			remoteInfo = ClipVeil;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B10000000000000000000005 /* Embed CLI */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Helpers;
+			dstSubfolderSpec = 1;
+			files = (
+				B1000000000000000000000D /* clipveil in Embed CLI */,
+			);
+			name = "Embed CLI";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000007 /* ClipVeil.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClipVeil.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000008 /* clipveil */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = clipveil; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000009 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+		A1000000000000000000000A /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		A1000000000000000000000B /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		A1000000000000000000000C /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		A1000000000000000000000D /* CLI.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = CLI.xcconfig; sourceTree = "<group>"; };
+		A1000000000000000000000E /* Signing.local.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text; path = Signing.local.xcconfig.example; sourceTree = "<group>"; };
+		A1000000000000000000000F /* AppTests.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = AppTests.xcconfig; sourceTree = "<group>"; };
+		A10000000000000000000011 /* ClipVeilTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClipVeilTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000013 /* ClipVeilCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = ClipVeilCore; sourceTree = "<group>"; };
+		A10000000000000000000014 /* ClipVeilVault */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = ClipVeilVault; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A10000000000000000000005 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000006 /* CLI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CLI;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000010 /* AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AppTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B10000000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1000000000000000000000B /* ClipVeilCore in Frameworks */,
+				B1000000000000000000000C /* ClipVeilVault in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10000000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10000000000000000000007 /* ArgumentParser in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E10000000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000005 /* App */,
+				A10000000000000000000010 /* AppTests */,
+				A10000000000000000000006 /* CLI */,
+				A10000000000000000000004 /* Config */,
+				A10000000000000000000012 /* Packages */,
+				A10000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000012 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000013 /* ClipVeilCore */,
+				A10000000000000000000014 /* ClipVeilVault */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000007 /* ClipVeil.app */,
+				A10000000000000000000008 /* clipveil */,
+				A10000000000000000000011 /* ClipVeilTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000004 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000009 /* Shared.xcconfig */,
+				A1000000000000000000000A /* Debug.xcconfig */,
+				A1000000000000000000000B /* Release.xcconfig */,
+				A1000000000000000000000C /* App.xcconfig */,
+				A1000000000000000000000F /* AppTests.xcconfig */,
+				A1000000000000000000000D /* CLI.xcconfig */,
+				A1000000000000000000000E /* Signing.local.xcconfig.example */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B10000000000000000000001 /* ClipVeil */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000000000000000000008 /* Build configuration list for PBXNativeTarget "ClipVeil" */;
+			buildPhases = (
+				B10000000000000000000002 /* Sources */,
+				B10000000000000000000003 /* Frameworks */,
+				B10000000000000000000004 /* Resources */,
+				B10000000000000000000005 /* Embed CLI */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B10000000000000000000006 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000005 /* App */,
+			);
+			name = ClipVeil;
+			packageProductDependencies = (
+				B1000000000000000000000E /* ClipVeilCore */,
+				B1000000000000000000000F /* ClipVeilVault */,
+			);
+			productName = ClipVeil;
+			productReference = A10000000000000000000007 /* ClipVeil.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C10000000000000000000001 /* ClipVeilCLI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C10000000000000000000004 /* Build configuration list for PBXNativeTarget "ClipVeilCLI" */;
+			buildPhases = (
+				C10000000000000000000002 /* Sources */,
+				C10000000000000000000003 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000006 /* CLI */,
+			);
+			name = ClipVeilCLI;
+			packageProductDependencies = (
+				C10000000000000000000009 /* ArgumentParser */,
+			);
+			productName = clipveil;
+			productReference = A10000000000000000000008 /* clipveil */;
+			productType = "com.apple.product-type.tool";
+		};
+		E10000000000000000000001 /* ClipVeilTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E10000000000000000000007 /* Build configuration list for PBXNativeTarget "ClipVeilTests" */;
+			buildPhases = (
+				E10000000000000000000002 /* Sources */,
+				E10000000000000000000003 /* Frameworks */,
+				E10000000000000000000004 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E10000000000000000000005 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000010 /* AppTests */,
+			);
+			name = ClipVeilTests;
+			packageProductDependencies = (
+			);
+			productName = ClipVeilTests;
+			productReference = A10000000000000000000011 /* ClipVeilTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					B10000000000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					C10000000000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					E10000000000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = B10000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = D10000000000000000000001 /* Build configuration list for PBXProject "ClipVeil" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				ko,
+			);
+			mainGroup = A10000000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D10000000000000000000004 /* XCLocalSwiftPackageReference "Packages/ClipVeilCore" */,
+				D10000000000000000000005 /* XCLocalSwiftPackageReference "Packages/ClipVeilVault" */,
+				D10000000000000000000006 /* XCRemoteSwiftPackageReference "swift-argument-parser" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A10000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B10000000000000000000001 /* ClipVeil */,
+				E10000000000000000000001 /* ClipVeilTests */,
+				C10000000000000000000001 /* ClipVeilCLI */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B10000000000000000000004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E10000000000000000000004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B10000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E10000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B10000000000000000000006 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C10000000000000000000001 /* ClipVeilCLI */;
+			targetProxy = B10000000000000000000007 /* PBXContainerItemProxy */;
+		};
+		E10000000000000000000005 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B10000000000000000000001 /* ClipVeil */;
+			targetProxy = E10000000000000000000006 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		D10000000000000000000002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1000000000000000000000A /* Debug.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		D10000000000000000000003 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1000000000000000000000B /* Release.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		B10000000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1000000000000000000000C /* App.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		B1000000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1000000000000000000000C /* App.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		C10000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1000000000000000000000D /* CLI.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		C10000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1000000000000000000000D /* CLI.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		E10000000000000000000008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1000000000000000000000F /* AppTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		E10000000000000000000009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1000000000000000000000F /* AppTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D10000000000000000000001 /* Build configuration list for PBXProject "ClipVeil" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D10000000000000000000002 /* Debug */,
+				D10000000000000000000003 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10000000000000000000008 /* Build configuration list for PBXNativeTarget "ClipVeil" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000009 /* Debug */,
+				B1000000000000000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C10000000000000000000004 /* Build configuration list for PBXNativeTarget "ClipVeilCLI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C10000000000000000000005 /* Debug */,
+				C10000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E10000000000000000000007 /* Build configuration list for PBXNativeTarget "ClipVeilTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E10000000000000000000008 /* Debug */,
+				E10000000000000000000009 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		D10000000000000000000004 /* XCLocalSwiftPackageReference "Packages/ClipVeilCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ClipVeilCore;
+		};
+		D10000000000000000000005 /* XCLocalSwiftPackageReference "Packages/ClipVeilVault" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ClipVeilVault;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D10000000000000000000006 /* XCRemoteSwiftPackageReference "swift-argument-parser" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-argument-parser.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.8.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B1000000000000000000000E /* ClipVeilCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D10000000000000000000004 /* XCLocalSwiftPackageReference "Packages/ClipVeilCore" */;
+			productName = ClipVeilCore;
+		};
+		B1000000000000000000000F /* ClipVeilVault */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D10000000000000000000005 /* XCLocalSwiftPackageReference "Packages/ClipVeilVault" */;
+			productName = ClipVeilVault;
+		};
+		C10000000000000000000009 /* ArgumentParser */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D10000000000000000000006 /* XCRemoteSwiftPackageReference "swift-argument-parser" */;
+			productName = ArgumentParser;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A10000000000000000000001 /* Project object */;
+}

@@ -1,0 +1,21 @@
+// ClipVeil.app: the menu bar app.
+
+PRODUCT_NAME = ClipVeil
+PRODUCT_BUNDLE_IDENTIFIER = $(CLIPVEIL_BUNDLE_ID_PREFIX).ClipVeil
+
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_CFBundleDisplayName = ClipVeil
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.utilities
+// Menu bar only: no Dock icon, no main menu.
+INFOPLIST_KEY_LSUIElement = YES
+INFOPLIST_KEY_NSHumanReadableCopyright = © 2026 WooSeok Suh. MIT License.
+
+// UI code runs on the main actor unless it opts out.
+SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor
+
+// Whether to sandbox the app is decided by the M0 sandbox spike (docs/ROADMAP.md).
+ENABLE_APP_SANDBOX = NO
+
+ENABLE_PREVIEWS = YES
+COMBINE_HIDPI_IMAGES = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks

@@ -1,0 +1,14 @@
+// clipveil: the command-line tool, embedded in ClipVeil.app/Contents/Helpers.
+// It lives in Helpers rather than MacOS because "clipveil" and the app's own "ClipVeil"
+// executable would collide on a case-insensitive file system.
+
+PRODUCT_NAME = clipveil
+PRODUCT_MODULE_NAME = ClipVeilCLI
+PRODUCT_BUNDLE_IDENTIFIER = $(CLIPVEIL_BUNDLE_ID_PREFIX).ClipVeil.cli
+
+// A tool has no bundle, so its Info.plist (version, identifier) is embedded in the binary.
+GENERATE_INFOPLIST_FILE = YES
+CREATE_INFOPLIST_SECTION_IN_BINARY = YES
+
+// Shipped inside the app, not installed on its own.
+SKIP_INSTALL = YES

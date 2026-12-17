@@ -1,0 +1,31 @@
+// Project-wide settings shared by every target and configuration.
+// Per-developer values (team ID, bundle ID prefix) go in Signing.local.xcconfig, which is git-ignored.
+// See Signing.local.xcconfig.example.
+
+SDKROOT = macosx
+SUPPORTED_PLATFORMS = macosx
+MACOSX_DEPLOYMENT_TARGET = 26.0
+
+MARKETING_VERSION = 0.0.1
+CURRENT_PROJECT_VERSION = 1
+
+// Swift 6 language mode: full data-race checking.
+SWIFT_VERSION = 6.0
+SWIFT_APPROACHABLE_CONCURRENCY = YES
+SWIFT_EMIT_LOC_STRINGS = YES
+LOCALIZATION_PREFERS_STRING_CATALOGS = YES
+
+// Signing. Release builds are notarized, which needs the hardened runtime.
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM =
+ENABLE_HARDENED_RUNTIME = YES
+CLIPVEIL_BUNDLE_ID_PREFIX = com.torchray
+
+ALWAYS_SEARCH_USER_PATHS = NO
+CLANG_ENABLE_MODULES = YES
+COPY_PHASE_STRIP = NO
+DEAD_CODE_STRIPPING = YES
+ENABLE_STRICT_OBJC_MSGSEND = YES
+ENABLE_USER_SCRIPT_SANDBOXING = YES
+
+#include? "Signing.local.xcconfig"

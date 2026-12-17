@@ -1,0 +1,14 @@
+// Copy this file to Signing.local.xcconfig (git-ignored) and fill in your own values.
+//
+//   cp Config/Signing.local.xcconfig.example Config/Signing.local.xcconfig
+
+// Your Apple developer team ID: Xcode → Settings → Accounts, or developer.apple.com → Membership.
+DEVELOPMENT_TEAM = ABCDE12345
+
+// Building under your own team? Use your own prefix so bundle IDs don't clash with the official build.
+// CLIPVEIL_BUNDLE_ID_PREFIX = com.example
+
+// No Apple developer account at all? Sign locally instead (Secure Enclave features may not work):
+// CODE_SIGN_STYLE = Manual
+// CODE_SIGN_IDENTITY = -
+// DEVELOPMENT_TEAM =
