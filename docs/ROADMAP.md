@@ -5,7 +5,7 @@ Checkboxes are updated as work lands.
 
 ## Principles
 
-1. **Nothing leaves the Mac.** No servers, no accounts, no telemetry. Any feature that needs the network is opt-in, isolated and documented.
+1. **Nothing leaves the Mac.** No servers, no accounts, no telemetry, and no network access at all. A feature that would need the network is out of scope.
 2. **One engine, many surfaces.** Clipboard text, OCR'd screenshots, `.env` files and URLs all go through the same detection core, so every improvement compounds.
 3. **Safe defaults over clever defaults.** Solid redaction over blur, warn over silently block, ask before touching files.
 4. **Show the work.** Every milestone ships with tests, a short demo, and a design note explaining the trade-offs.
@@ -18,6 +18,7 @@ Checkboxes are updated as work lands.
 | Minimum OS | macOS 26 Tahoe |
 | Language / UI | Swift 6, SwiftUI (`MenuBarExtra`), AppKit where SwiftUI falls short |
 | Distribution | Notarized DMG on GitHub Releases + Homebrew cask in `torch-ray/homebrew-tap`. No Mac App Store for now |
+| Network | None. ClipVeil makes no network connections, including link checks and update checks |
 | Price | Free and open source (MIT) |
 | Docs | `README.md` in English, `README.ko.md` in Korean, design docs in English |
 
@@ -66,6 +67,7 @@ Goal: an empty but real app that builds, tests and runs in CI, plus answers to t
 - [ ] **Spike: clipboard privacy on macOS 26.** Recent macOS versions can prompt the user when an app reads the pasteboard on its own. Measure what ClipVeil triggers, which `NSPasteboard` detection APIs can check content type without reading it, and what onboarding has to ask for.
 - [ ] **Spike: Foundation Models.** Latency and quality of on-device entity extraction (names, code names) for Korean and English text, and the fallback when Apple Intelligence is off.
 - [ ] **Spike: Secure Enclave wrap/unwrap.** Prototype the key-wrapping scheme from M4 end to end.
+- [ ] **Spike: enforce "no network" with the App Sandbox.** Ship without the `com.apple.security.network.client` entitlement so macOS itself blocks connections. Check what that costs folder access (screenshots, project scans) and the CLI's XPC connection.
 
 Done when: a fresh clone builds with one command, CI is green, and each spike has a short write-up in `docs/notes/`.
 
@@ -144,7 +146,7 @@ Goal: lookalike and trick links get flagged before they're opened.
 - [ ] Clipboard: check URLs as they're copied, with a quiet badge for clean links and a notification for risky ones
 - [ ] QR codes from screenshots and images (via Shot Veil)
 - [ ] Safari Web Extension: check before navigation, show an interstitial page for risky links
-- [ ] Optional redirect expansion: HEAD requests, ephemeral session, no cookies, hop limit; off by default and isolated from the rest of the app
+- [ ] Short and redirecting links, without following them: shorteners flagged as "destination unknown", target URLs inside redirect parameters (`?url=`, `?redirect=`) extracted and checked too
 - [ ] `THIRD_PARTY_NOTICES.md` for bundled data (Public Suffix List is MPL-2.0, Unicode data has its own license, check any top-sites list)
 
 Done when: `paypa1.com`, `аpple.com` (Cyrillic а) and `paypal.com.secure-login.xyz` all get flagged, and the top 1,000 legitimate sites don't.
@@ -158,7 +160,7 @@ Open question: the best interception point in Safari (content-script click handl
 - [ ] Accessibility pass (VoiceOver, keyboard-only)
 - [ ] Performance and memory pass; clipboard polling cost measured
 - [ ] Detection precision and recall published from the test corpus
-- [ ] Update story: Homebrew handles updates; in-app update checks, if added, are opt-in
+- [ ] Update story: new versions only through Homebrew and GitHub Releases; no in-app update checks
 
 ### M7: iPhone companion (L)
 
@@ -175,6 +177,8 @@ Open question: the best interception point in Safari (content-script click handl
 | AI models rewrite or drop placeholders | Tolerant rehydration; placeholder format tested against real chats |
 | False positives annoy users (e.g. hashes flagged as keys) | Confidence thresholds, per-detector toggles, "never mask this" list |
 | Safari already warns about known phishing sites | Position Link Guard on what blocklists miss: fresh lookalikes, QR codes and clipboard links, all offline |
+| Short links can't be resolved without the network | Flag them as "destination unknown" and leave the decision to the user |
+| Bundled lists (Public Suffix List, protected domains) go stale | Refresh them with every app release |
 | Secure Enclave keys are lost with the Mac | Optional encrypted export protected by a passphrase; make this clear in the UI |
 | Foundation Models unavailable (Intel Mac, Apple Intelligence off) | Rules-only mode is the baseline; the LLM only adds findings |
 

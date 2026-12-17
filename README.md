@@ -74,15 +74,15 @@ clipveil run -- npm run dev    # Touch ID → secrets exist only in this process
 ClipVeil checks a link before you open it, from Safari, the clipboard or a QR code in an image, and warns you about lookalike domains and tricky redirects.
 
 - Typosquatting (`paypa1.com`), homoglyphs (`аpple.com` with a Cyrillic `а`), brand-in-subdomain tricks (`paypal.com.secure-login.xyz`) and `user@host` URL tricks
-- Known URL shorteners and open-redirect parameters flagged
-- Works offline. Optional redirect expansion is off by default and only ever contacts the link's own servers
+- Shortened links flagged as "destination unknown", and target URLs hidden in redirect parameters (`?url=…`) pulled out and checked
+- Fully offline: every verdict comes from the link itself, so checking a link never tells its owner that you received it
 
 ## Privacy
 
 - **On-device only.** Detection uses rules and validators, Apple Vision and Apple's on-device language model. ClipVeil has no server to send anything to.
 - **No telemetry.** No analytics, no crash reporters phoning home, no account.
 - **Secrets stay secret.** Masking maps live in memory. Vault contents are encrypted with a key that only this Mac's Secure Enclave can unwrap.
-- **One optional network feature.** Link Guard's redirect expansion is opt-in and contacts only the link's own host.
+- **No network at all.** ClipVeil never connects to the internet: not to a server, not to check a link, not to look for updates. New versions come through Homebrew or GitHub Releases.
 - **Open source**, so you can check all of the above yourself.
 
 ## Requirements
