@@ -104,6 +104,7 @@ Goal: the headline feature, good enough to use daily, and the first public relea
 - [ ] Per-app rules: auto-veil when an AI app (ChatGPT, Claude, …) or a chosen browser is frontmost
 - [ ] Menu bar: current session's mappings (values hidden until revealed), "Wipe session"
 - [ ] Onboarding: what ClipVeil does, which permissions it needs and why
+- [ ] "Check for new versions" in the About pane: opens the GitHub Releases page in the user's browser, so ClipVeil itself still makes no connection
 - [ ] Release pipeline: archive → Developer ID signing → notarize → staple → DMG → GitHub Release → bump the Homebrew tap
 - [ ] Demo GIF in the README
 
@@ -148,7 +149,8 @@ Goal: lookalike and trick links get flagged before they're opened.
 - [ ] Clipboard: check URLs as they're copied, with a quiet badge for clean links and a notification for risky ones
 - [ ] QR codes from screenshots and images (via Shot Veil)
 - [ ] Safari Web Extension: check before navigation, show an interstitial page for risky links
-- [ ] Short and redirecting links, without following them: shorteners flagged as "destination unknown", target URLs inside redirect parameters (`?url=`, `?redirect=`) extracted and checked too
+- [ ] Short links, without following them: ones that only ever lead to one service are labelled with it (`youtu.be` → "YouTube link"), ones anyone can create (`bit.ly`) say "destination unknown"
+- [ ] Target URLs inside redirect parameters (`?url=`, `?redirect=`) extracted and checked too
 - [ ] `THIRD_PARTY_NOTICES.md` for bundled data (Public Suffix List is MPL-2.0, Unicode data has its own license, check any top-sites list)
 
 Done when: `paypa1.com`, `аpple.com` (Cyrillic а) and `paypal.com.secure-login.xyz` all get flagged, and the top 1,000 legitimate sites don't.
@@ -162,7 +164,7 @@ Open question: the best interception point in Safari (content-script click handl
 - [ ] Accessibility pass (VoiceOver, keyboard-only)
 - [ ] Performance and memory pass; clipboard polling cost measured
 - [ ] Detection precision and recall published from the test corpus
-- [ ] Update story: new versions only through Homebrew and GitHub Releases; no in-app update checks
+- [ ] Update story: new versions only through Homebrew and GitHub Releases; the app links to them (M2) but never checks by itself
 
 ### M7: iPhone companion (L)
 
@@ -179,7 +181,7 @@ Open question: the best interception point in Safari (content-script click handl
 | AI models rewrite or drop placeholders | Tolerant rehydration; placeholder format tested against real chats |
 | False positives annoy users (e.g. hashes flagged as keys) | Confidence thresholds, per-detector toggles, "never mask this" list |
 | Safari already warns about known phishing sites | Position Link Guard on what blocklists miss: fresh lookalikes, QR codes and clipboard links, all offline |
-| Short links can't be resolved without the network | Flag them as "destination unknown" and leave the decision to the user |
+| Short links can't be resolved without the network | Label the ones tied to one service, show "destination unknown" for the rest, and leave the decision to the user |
 | Bundled lists (Public Suffix List, protected domains) go stale | Refresh them with every app release |
 | Secure Enclave keys are lost with the Mac | Optional encrypted export protected by a passphrase; make this clear in the UI |
 | Foundation Models unavailable (Intel Mac, Apple Intelligence off) | Rules-only mode is the baseline; the LLM only adds findings |
