@@ -104,6 +104,7 @@ Goal: the headline feature, good enough to use daily, and the first public relea
 - [ ] Per-app rules: auto-veil when an AI app (ChatGPT, Claude, …) or a chosen browser is frontmost
 - [ ] Menu bar: current session's mappings (values hidden until revealed), "Wipe session"
 - [ ] Onboarding: what ClipVeil does, which permissions it needs and why
+- [ ] "Check for new versions" in the About pane: opens the GitHub Releases page in the user's browser, so ClipVeil itself still makes no connection
 - [ ] Release pipeline: archive → Developer ID signing → notarize → staple → DMG → GitHub Release → bump the Homebrew tap
 - [ ] Demo GIF in the README
 
@@ -162,7 +163,7 @@ Open question: the best interception point in Safari (content-script click handl
 - [ ] Accessibility pass (VoiceOver, keyboard-only)
 - [ ] Performance and memory pass; clipboard polling cost measured
 - [ ] Detection precision and recall published from the test corpus
-- [ ] Update story: new versions only through Homebrew and GitHub Releases; no in-app update checks
+- [ ] Update story: new versions only through Homebrew and GitHub Releases; the app links to them (M2) but never checks by itself
 
 ### M7: iPhone companion (L)
 
