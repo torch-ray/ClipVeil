@@ -13,8 +13,11 @@ INFOPLIST_KEY_NSHumanReadableCopyright = © 2026 WooSeok Suh. MIT License.
 // UI code runs on the main actor unless it opts out.
 SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor
 
-// Whether to sandbox the app is decided by the M0 sandbox spike (docs/ROADMAP.md).
-ENABLE_APP_SANDBOX = NO
+// Sandboxed with no network entitlement, so macOS itself blocks every connection.
+// Turning either network setting on breaks ClipVeil's core promise. See docs/notes/app-sandbox.md.
+ENABLE_APP_SANDBOX = YES
+ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO
+ENABLE_INCOMING_NETWORK_CONNECTIONS = NO
 
 ENABLE_PREVIEWS = YES
 COMBINE_HIDPI_IMAGES = YES
