@@ -59,10 +59,11 @@ Sizes are relative (S/M/L), not dates.
 
 Goal: an empty but real app that builds, tests and runs in CI, plus answers to the riskiest unknowns.
 
-- [ ] Xcode project: menu bar app target, `ClipVeilCore` and `ClipVeilVault` local packages, CLI target
-- [ ] `MenuBarExtra` shell with module toggles and a Settings window
-- [ ] Signing via `Config/*.xcconfig` with a git-ignored `Signing.local.xcconfig` for `DEVELOPMENT_TEAM`
-- [ ] swift-format config; GitHub Actions: build + test on every PR
+- [x] Xcode project: menu bar app target, `ClipVeilCore` and `ClipVeilVault` local packages, CLI target
+- [x] `MenuBarExtra` shell with module toggles and a Settings window
+- [x] Signing via `Config/*.xcconfig` with a git-ignored `Signing.local.xcconfig` for `DEVELOPMENT_TEAM`
+- [x] swift-format config
+- [ ] GitHub Actions: build + test on every PR
 - [ ] `SECURITY.md`, issue templates, private vulnerability reporting turned on
 - [ ] **Spike: clipboard privacy on macOS 26.** Recent macOS versions can prompt the user when an app reads the pasteboard on its own. Measure what ClipVeil triggers, which `NSPasteboard` detection APIs can check content type without reading it, and what onboarding has to ask for.
 - [ ] **Spike: Foundation Models.** Latency and quality of on-device entity extraction (names, code names) for Korean and English text, and the fallback when Apple Intelligence is off.

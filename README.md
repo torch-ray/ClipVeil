@@ -103,25 +103,45 @@ or a notarized DMG from [GitHub Releases](https://github.com/torch-ray/ClipVeil/
 
 ## Building from source
 
-Requires Xcode 27 or later. The Xcode project lands in milestone M0.
+Requires Xcode 27 or later.
 
 ```bash
 git clone https://github.com/torch-ray/ClipVeil.git
 cd ClipVeil
+cp Config/Signing.local.xcconfig.example Config/Signing.local.xcconfig
+```
+
+Put your Apple developer team ID in `Config/Signing.local.xcconfig` (it's git-ignored), then open the project and run the `ClipVeil` scheme:
+
+```bash
 open ClipVeil.xcodeproj
 ```
 
-### Planned layout
+Press ⌘U in Xcode to run every test, app and packages. A package's tests also run on their own:
+
+```bash
+swift test --package-path Packages/ClipVeilCore
+swift test --package-path Packages/ClipVeilVault
+```
+
+### Layout
 
 ```text
 ClipVeil/
-├── App/                      # SwiftUI menu bar app: MenuBarExtra, settings, onboarding
+├── App/                      # SwiftUI menu bar app
+│   ├── Models/               # plain value types, e.g. VeilModule
+│   ├── State/                # observable app state, e.g. ModuleSettings
+│   ├── Components/           # small reusable views
+│   ├── Features/             # screens: menu bar, settings
+│   └── Support/              # build info and constants
+├── AppTests/                 # Swift Testing unit tests for the app
+├── CLI/                      # `clipveil` command, shipped in ClipVeil.app/Contents/Helpers
+├── Config/                   # build settings (.xcconfig) and your local signing settings
 ├── Packages/
 │   ├── ClipVeilCore/         # detectors, placeholder sessions, URL analysis (pure Swift, testable)
 │   └── ClipVeilVault/        # CryptoKit + Secure Enclave vault
-├── CLI/                      # `clipveil` command
 ├── Extensions/
-│   └── SafariLinkGuard/      # Safari Web Extension
+│   └── SafariLinkGuard/      # Safari Web Extension (M5)
 └── docs/
     └── ROADMAP.md
 ```
