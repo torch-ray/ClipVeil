@@ -75,7 +75,8 @@ clipveil run -- npm run dev    # Touch ID → secrets exist only in this process
 ClipVeil checks a link before you open it, from Safari, the clipboard or a QR code in an image, and warns you about lookalike domains and tricky redirects.
 
 - Typosquatting (`paypa1.com`), homoglyphs (`аpple.com` with a Cyrillic `а`), brand-in-subdomain tricks (`paypal.com.secure-login.xyz`) and `user@host` URL tricks
-- Shortened links flagged as "destination unknown", and target URLs hidden in redirect parameters (`?url=…`) pulled out and checked
+- Shortened links labelled with their service when it's fixed (`youtu.be` is always YouTube) and shown as "destination unknown" when it isn't (`bit.ly`)
+- Target URLs hidden in redirect parameters (`?url=…`) pulled out and checked
 - Fully offline: every verdict comes from the link itself, so checking a link never tells its owner that you received it
 
 ## Privacy
