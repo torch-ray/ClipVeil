@@ -18,7 +18,7 @@ Checkboxes are updated as work lands.
 | Minimum OS | macOS 26 Tahoe |
 | Language / UI | Swift 6, SwiftUI (`MenuBarExtra`), AppKit where SwiftUI falls short |
 | Distribution | Notarized DMG on GitHub Releases + Homebrew cask in `torch-ray/homebrew-tap`. No Mac App Store for now |
-| Network | None. ClipVeil makes no network connections, including link checks and update checks |
+| Network | None. ClipVeil makes no network connections, including link checks and update checks. The App Sandbox enforces it ([note](notes/app-sandbox.md)) |
 | Price | Free and open source (MIT) |
 | Docs | `README.md` in English, `README.ko.md` in Korean, design docs in English |
 
@@ -65,11 +65,11 @@ Goal: an empty but real app that builds, tests and runs in CI, plus answers to t
 - [x] swift-format config
 - [x] GitHub Actions: lint, test and build on every PR, through the same `make` targets developers run
 - [x] `SECURITY.md`, issue templates, Dependabot for Actions
-- [ ] Private vulnerability reporting turned on in the repository settings
+- [x] Private vulnerability reporting turned on in the repository settings
 - [ ] **Spike: clipboard privacy on macOS 26.** Recent macOS versions can prompt the user when an app reads the pasteboard on its own. Measure what ClipVeil triggers, which `NSPasteboard` detection APIs can check content type without reading it, and what onboarding has to ask for.
 - [ ] **Spike: Foundation Models.** Latency and quality of on-device entity extraction (names, code names) for Korean and English text, and the fallback when Apple Intelligence is off.
 - [ ] **Spike: Secure Enclave wrap/unwrap.** Prototype the key-wrapping scheme from M4 end to end.
-- [ ] **Spike: enforce "no network" with the App Sandbox.** Ship without the `com.apple.security.network.client` entitlement so macOS itself blocks connections. Check what that costs folder access (screenshots, project scans) and the CLI's XPC connection.
+- [x] **Spike: enforce "no network" with the App Sandbox.** Yes: the app is sandboxed with no network entitlement, so macOS itself blocks connections ([note](notes/app-sandbox.md)).
 
 Done when: a fresh clone builds with one command, CI is green, and each spike has a short write-up in `docs/notes/`.
 
@@ -115,7 +115,7 @@ Open question: should "Paste veiled" (veil + synthetic ⌘V in one keystroke) ex
 
 Goal: screenshots with sensitive data get caught before they're shared.
 
-- [ ] Watch the screenshot folder (read from `com.apple.screencapture` settings) and clipboard images
+- [ ] Watch the screenshot folder (picked once by the user, kept with a security-scoped bookmark) and clipboard images
 - [ ] OCR with Vision `RecognizeTextRequest` (Korean + English), mapping word boxes to image coordinates
 - [ ] Run OCR text through `ClipVeilCore`, map findings back to boxes
 - [ ] Redaction editor: findings preselected, toggle boxes, draw extra boxes, styles: solid (default) / pixelate
@@ -131,7 +131,7 @@ Goal: plaintext secrets on disk move behind Touch ID without breaking dev workfl
 - [ ] Vault format: secrets encrypted with a random AES-256-GCM data key; the data key wrapped by a Secure Enclave P-256 key (ECDH with an ephemeral key + HKDF), access control `.privateKeyUsage` + `.userPresence`
 - [ ] Scanner: find `.env*`, `*.pem`, unencrypted SSH private keys, tokens in `.npmrc` / `.netrc` in user-chosen folders
 - [ ] Import flow: pick secrets → vault → replace `.env` with a stub that points to the vault, with a backup
-- [ ] XPC listener in the app (`SMAppService` login item); `NSXPCConnection.setCodeSigningRequirement` to accept only the signed `clipveil` binary
+- [ ] XPC listener in the app (`SMAppService` login item), with a service name that starts with the app group; `NSXPCConnection.setCodeSigningRequirement` to accept only the signed `clipveil` binary
 - [ ] CLI (swift-argument-parser): `run -- <cmd>`, `list`, `add`, `scan [--staged]`
 - [ ] Short Touch ID reuse window so `clipveil run` doesn't prompt every few seconds
 - [ ] Git pre-commit hook recipe using `clipveil scan --staged`

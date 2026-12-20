@@ -83,7 +83,7 @@ ClipVeil checks a link before you open it, from Safari, the clipboard or a QR co
 - **On-device only.** Detection uses rules and validators, Apple Vision and Apple's on-device language model. ClipVeil has no server to send anything to.
 - **No telemetry.** No analytics, no crash reporters phoning home, no account.
 - **Secrets stay secret.** Masking maps live in memory. Vault contents are encrypted with a key that only this Mac's Secure Enclave can unwrap.
-- **No network at all.** ClipVeil never connects to the internet: not to a server, not to check a link, not to look for updates. New versions come through Homebrew or GitHub Releases.
+- **No network at all.** ClipVeil never connects to the internet: not to a server, not to check a link, not to look for updates. New versions come through Homebrew or GitHub Releases. macOS enforces this: the app is sandboxed [without network access](docs/notes/app-sandbox.md).
 - **Open source**, so you can check all of the above yourself.
 
 ## Requirements
