@@ -8,6 +8,7 @@ A privacy-first macOS menu bar app that catches secrets and personal data on the
 in your clipboard, in your screenshots, in your `.env` files and behind the links you're about to open.
 Everything runs on your Mac. No servers, no accounts, no telemetry.
 
+![CI](https://github.com/torch-ray/ClipVeil/actions/workflows/ci.yml/badge.svg)
 ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&logoColor=white)
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
@@ -117,11 +118,12 @@ Put your Apple developer team ID in `Config/Signing.local.xcconfig` (it's git-ig
 open ClipVeil.xcodeproj
 ```
 
-Press ⌘U in Xcode to run every test, app and packages. A package's tests also run on their own:
+Press ⌘U in Xcode to run every test, app and packages. From the terminal, `make` runs what CI runs:
 
 ```bash
-swift test --package-path Packages/ClipVeilCore
-swift test --package-path Packages/ClipVeilVault
+make check     # lint, test and build, exactly like CI
+make test      # every test, app and packages
+make format    # fix formatting with swift-format
 ```
 
 ### Layout

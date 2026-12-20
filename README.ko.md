@@ -8,6 +8,7 @@
 Mac 밖으로 새어 나가는 시크릿과 개인정보를 잡아내는 프라이버시 우선 macOS 메뉴바 앱입니다.
 모든 처리는 내 Mac 안에서만 일어납니다. 서버도, 계정도, 텔레메트리도 없습니다.
 
+![CI](https://github.com/torch-ray/ClipVeil/actions/workflows/ci.yml/badge.svg)
 ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&logoColor=white)
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
@@ -117,11 +118,12 @@ cp Config/Signing.local.xcconfig.example Config/Signing.local.xcconfig
 open ClipVeil.xcodeproj
 ```
 
-Xcode에서 ⌘U를 누르면 앱과 패키지 테스트가 모두 실행됩니다. 패키지 테스트만 따로 돌릴 수도 있습니다.
+Xcode에서 ⌘U를 누르면 앱과 패키지 테스트가 모두 실행됩니다. 터미널에서는 `make`로 CI와 똑같이 돌릴 수 있습니다.
 
 ```bash
-swift test --package-path Packages/ClipVeilCore
-swift test --package-path Packages/ClipVeilVault
+make check     # 린트, 테스트, 빌드를 CI와 똑같이
+make test      # 앱과 패키지 테스트 전체
+make format    # swift-format으로 포맷 정리
 ```
 
 ### 구조
